@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useEffect } from 'react';
 import { AppHeader } from '@/components/header';
 import { ImageUploader } from '@/components/image-uploader';
 import { ClassificationResult } from '@/components/classification-result';
@@ -19,20 +19,24 @@ export default function Home() {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [result, setResult] = useState<ClassificationResultType | null>(null);
-  const [history, setHistory] = useState<ClassificationHistoryItem[]>(
-    PlaceHolderImages.map((img, index) => ({
+  const [history, setHistory] = useState<ClassificationHistoryItem[]>([]);
+
+  useEffect(() => {
+    // Generate placeholder history on the client to avoid hydration errors
+    const placeholderHistory = PlaceHolderImages.map((img, index) => ({
       id: `hist-${index}-${Date.now()}`,
       imageUrl: img.imageUrl,
       imageHint: img.imageHint,
       category: 'Objects', // Default category for placeholders
       suggestions: [
-        "Improve lighting to make the subject clearer.",
-        "Ensure the main subject is in sharp focus.",
-        "Try a different angle to capture more details."
+        'Improve lighting to make the subject clearer.',
+        'Ensure the main subject is in sharp focus.',
+        'Try a different angle to capture more details.',
       ],
       timestamp: new Date(Date.now() - index * 3600000).toISOString(),
-    }))
-  );
+    }));
+    setHistory(placeholderHistory);
+  }, []);
 
   const handleImageChange = (file: File | null) => {
     setImageFile(file);
