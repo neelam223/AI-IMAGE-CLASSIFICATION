@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Camera } from 'lucide-react';
+import { UserMenu } from './user-menu';
 
 export function AppHeader() {
   return (
@@ -11,10 +11,7 @@ export function AppHeader() {
             AI Image Sensei
           </h1>
         </div>
-        <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>U</AvatarFallback>
-        </Avatar>
+        <UserMenu />
       </div>
     </header>
   );
