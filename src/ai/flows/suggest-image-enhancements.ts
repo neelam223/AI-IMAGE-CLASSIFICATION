@@ -38,7 +38,7 @@ Here is the photo:
 
 {{media url=photoDataUri}}
 
-Suggest at least three distinct ways to improve the photo. Focus on lighting, focus, and composition.`,
+Suggest three distinct ways to improve the photo. Focus on lighting, focus, and composition.`,
 });
 
 const suggestImageEnhancementsFlow = ai.defineFlow(
