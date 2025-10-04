@@ -1,6 +1,6 @@
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Lightbulb } from 'lucide-react';
+import { Lightbulb, Info } from 'lucide-react';
 import type { ClassificationResult as ClassificationResultType } from '@/lib/types';
 import { CategoryIcon } from './icons';
 import { Badge } from './ui/badge';
@@ -26,13 +26,21 @@ export function ClassificationResult({ isLoading, result }: ClassificationResult
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div>
         <h3 className="text-sm font-medium text-muted-foreground mb-2">Predicted Category</h3>
         <Badge variant="secondary" className="text-lg py-1 px-4">
           <CategoryIcon category={result.category} className="mr-2 h-5 w-5" />
           <span className="font-semibold">{result.category}</span>
         </Badge>
+      </div>
+
+      <div>
+        <h3 className="text-sm font-medium text-muted-foreground mb-2 flex items-center">
+            <Info className="mr-2 h-4 w-4" />
+            Image Classification
+        </h3>
+        <p className="text-sm text-foreground/90 bg-secondary/30 p-3 rounded-md border">{result.description}</p>
       </div>
 
       <div>
@@ -60,6 +68,10 @@ function ClassificationResultSkeleton() {
       <div className="space-y-2">
         <Skeleton className="h-4 w-1/3" />
         <Skeleton className="h-8 w-1/2" />
+      </div>
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-1/3" />
+        <Skeleton className="h-10 w-full" />
       </div>
       <div className="space-y-2">
         <Skeleton className="h-4 w-1/2" />

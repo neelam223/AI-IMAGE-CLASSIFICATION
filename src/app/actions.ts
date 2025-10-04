@@ -15,10 +15,11 @@ export async function getClassification(photoDataUri: string): Promise<Classific
     ]);
 
     const suggestions = enhancementResult.suggestions || ['No suggestions available.'];
-    const category = classificationResult.category;
+    const { category, description } = classificationResult;
 
     return {
       category,
+      description,
       suggestions,
     };
   } catch (error) {

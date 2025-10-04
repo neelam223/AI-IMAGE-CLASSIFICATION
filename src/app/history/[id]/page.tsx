@@ -43,7 +43,7 @@ function HistoryDetailContent() {
                 <div className="relative aspect-video w-full rounded-lg border">
                     <Image src={item.imageUrl} alt="Classified image" fill style={{ objectFit: 'contain' }} className="rounded-lg p-1" />
                 </div>
-                <ClassificationResult isLoading={false} result={{ category: item.category, suggestions: item.suggestions }} />
+                <ClassificationResult isLoading={false} result={{ category: item.category, description: item.description, suggestions: item.suggestions }} />
             </div>
           </CardContent>
         </Card>
@@ -63,6 +63,7 @@ function HistoryDetailSkeleton() {
                             <Skeleton className="h-6 w-1/3" />
                             <Skeleton className="h-8 w-1/2" />
                             <Skeleton className="h-6 w-1/4" />
+                             <Skeleton className="h-10 w-full" />
                             <div className="space-y-2 p-4 border rounded-lg">
                                 <Skeleton className="h-4 w-full" />
                                 <Skeleton className="h-4 w-5/6" />

@@ -28,6 +28,7 @@ export default function Home() {
       imageUrl: img.imageUrl,
       imageHint: img.imageHint,
       category: 'Objects', // Default category for placeholders
+      description: 'A placeholder image description.',
       suggestions: [
         'Improve lighting to make the subject clearer.',
         'Ensure the main subject is in sharp focus.',

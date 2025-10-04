@@ -2,6 +2,7 @@ export type Category = 'Food' | 'Clothes' | 'Animals' | 'Birds' | 'Objects' | 'O
 
 export interface ClassificationResult {
   category: Category;
+  description: string;
   suggestions: string[];
 }
 

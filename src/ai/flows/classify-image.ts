@@ -24,6 +24,7 @@ export type ClassifyImageInput = z.infer<typeof ClassifyImageInputSchema>;
 
 const ClassifyImageOutputSchema = z.object({
     category: z.enum(categories).describe('The category of the image.'),
+    description: z.string().describe('A brief, one or two-sentence description of what the image contains.'),
 });
 export type ClassifyImageOutput = z.infer<typeof ClassifyImageOutputSchema>;
 
@@ -36,6 +37,8 @@ const prompt = ai.definePrompt({
   input: {schema: ClassifyImageInputSchema},
   output: {schema: ClassifyImageOutputSchema},
   prompt: `You are an expert image classifier. Your task is to classify the given image into one of the following categories: ${categories.join(', ')}.
+
+Also provide a brief, one or two-sentence description of what is in the image.
 
 If the image does not fit into any of the categories, classify it as 'Other'.
 
