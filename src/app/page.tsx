@@ -70,7 +70,7 @@ export default function Home() {
         toast({
           variant: 'destructive',
           title: 'Classification Failed',
-          description: 'There was an error processing your image. Please try again.',
+          description: (error as Error).message || 'There was an error processing your image. Please try again.',
         });
       }
     });

@@ -1,35 +1,30 @@
 'use server';
 
 import { suggestImageEnhancements } from '@/ai/flows/suggest-image-enhancements';
-import type { Category, ClassificationResult } from '@/lib/types';
-
-const categories: Category[] = ['Food', 'Clothes', 'Animals', 'Birds', 'Objects', 'Other'];
+import { classifyImage } from '@/ai/flows/classify-image';
+import type { ClassificationResult } from '@/lib/types';
 
 export async function getClassification(photoDataUri: string): Promise<ClassificationResult> {
-  // Simulate a delay for a more realistic experience
-  await new Promise(resolve => setTimeout(resolve, 1500));
-
   try {
     const enhancementPromise = suggestImageEnhancements({ photoDataUri });
+    const classificationPromise = classifyImage({ photoDataUri });
 
-    // Mock category prediction
-    const mockCategory = categories[Math.floor(Math.random() * categories.length)];
+    const [enhancementResult, classificationResult] = await Promise.all([
+      enhancementPromise,
+      classificationPromise,
+    ]);
 
-    const enhancementResult = await enhancementPromise;
     const suggestions = enhancementResult.suggestions || ['No suggestions available.'];
+    const category = classificationResult.category;
 
     return {
-      category: mockCategory,
+      category,
       suggestions,
     };
   } catch (error) {
     console.error('Error in getClassification:', error);
-    // In case of an error from the AI, return a default response
+    // In case of an error from the AI, return a default/error response
     // to avoid breaking the user experience.
-    const mockCategory = categories[Math.floor(Math.random() * categories.length)];
-    return {
-      category: mockCategory,
-      suggestions: ['Could not get enhancement suggestions at this time.'],
-    };
+    throw new Error('Failed to classify image.');
   }
 }
