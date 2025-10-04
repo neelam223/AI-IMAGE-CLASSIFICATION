@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A close-up of a delicious-looking burger.",
+      "imageUrl": "https://images.unsplash.com/photo-1685633224810-bd23d2b0c699?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxidXJnZXIlMjBmb29kfGVufDB8fHx8MTc1OTU1OTEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "burger food"
+    },
+    {
+      "id": "2",
+      "description": "A cute puppy looking at the camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1716158690306-a21fdeddd926?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwdXBweSUyMGFuaW1hbHxlbnwwfHx8fDE3NTk1NTkxMjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "puppy animal"
+    },
+    {
+      "id": "3",
+      "description": "A stylish leather jacket hanging on a rack.",
+      "imageUrl": "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxqYWNrZXQlMjBjbG90aGVzfGVufDB8fHx8MTc1OTU1OTEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "jacket clothes"
+    },
+    {
+      "id": "4",
+      "description": "A colorful parrot sitting on a branch.",
+      "imageUrl": "https://images.unsplash.com/photo-1676400791012-b7c56ab54624?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwYXJyb3QlMjBiaXJkfGVufDB8fHx8MTc1OTU1OTEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "parrot bird"
+    },
+    {
+      "id": "5",
+      "description": "A vintage film camera on a wooden table.",
+      "imageUrl": "https://images.unsplash.com/photo-1558238734-7af313fbafe1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYW1lcmElMjBvYmplY3R8ZW58MHx8fHwxNzU5NTU5MTI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "camera object"
+    }
+  ]
 }
