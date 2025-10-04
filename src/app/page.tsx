@@ -26,7 +26,7 @@ export default function Home() {
       imageHint: img.imageHint,
       category: 'Objects', // Default category for placeholders
       suggestions: [],
-      timestamp: new Date(Date.now() - index * 3600000).toLocaleString(),
+      timestamp: new Date(Date.now() - index * 3600000).toISOString(),
     }))
   );
 
@@ -58,7 +58,7 @@ export default function Home() {
           imageUrl: imagePreview,
           imageHint: 'user uploaded image',
           ...resultData,
-          timestamp: new Date().toLocaleString(),
+          timestamp: new Date().toISOString(),
         };
         setHistory(prev => [newHistoryItem, ...prev]);
       } catch (error) {

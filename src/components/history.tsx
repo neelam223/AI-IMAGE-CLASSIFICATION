@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -9,6 +12,46 @@ import type { ClassificationHistoryItem } from '@/lib/types';
 type HistoryProps = {
   history: ClassificationHistoryItem[];
 };
+
+function HistoryItem({ item }: { item: ClassificationHistoryItem }) {
+  const [formattedTimestamp, setFormattedTimestamp] = useState('');
+
+  useEffect(() => {
+    // Format the date only on the client-side
+    setFormattedTimestamp(new Date(item.timestamp).toLocaleString());
+  }, [item.timestamp]);
+
+  return (
+    <Card className="overflow-hidden group transition-all hover:shadow-lg">
+      <CardHeader className="p-0">
+        <div className="relative aspect-video">
+          <Image
+            src={item.imageUrl}
+            alt="Classified image"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            style={{ objectFit: 'cover' }}
+            className="transition-transform group-hover:scale-105"
+            data-ai-hint={item.imageHint}
+          />
+        </div>
+      </CardHeader>
+      <CardContent className="p-4">
+        <Badge variant="secondary">
+          <CategoryIcon category={item.category} className="mr-2 h-4 w-4" />
+          {item.category}
+        </Badge>
+      </CardContent>
+      <CardFooter className="p-4 pt-0 text-xs text-muted-foreground flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <Clock className="h-3 w-3" />
+          <span>{formattedTimestamp || '...'}</span>
+        </div>
+      </CardFooter>
+    </Card>
+  );
+}
+
 
 export function History({ history }: HistoryProps) {
   return (
@@ -28,32 +71,7 @@ export function History({ history }: HistoryProps) {
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 pt-4">
               {history.map((item) => (
-                <Card key={item.id} className="overflow-hidden group transition-all hover:shadow-lg">
-                  <CardHeader className="p-0">
-                    <div className="relative aspect-video">
-                      <Image
-                        src={item.imageUrl}
-                        alt="Classified image"
-                        layout="fill"
-                        objectFit="cover"
-                        className="transition-transform group-hover:scale-105"
-                        data-ai-hint={item.imageHint}
-                      />
-                    </div>
-                  </CardHeader>
-                  <CardContent className="p-4">
-                    <Badge variant="secondary">
-                      <CategoryIcon category={item.category} className="mr-2 h-4 w-4" />
-                      {item.category}
-                    </Badge>
-                  </CardContent>
-                  <CardFooter className="p-4 pt-0 text-xs text-muted-foreground flex items-center justify-between">
-                    <div className="flex items-center gap-1.5">
-                       <Clock className="h-3 w-3" />
-                       <span>{item.timestamp}</span>
-                    </div>
-                  </CardFooter>
-                </Card>
+                <HistoryItem key={item.id} item={item} />
               ))}
             </div>
           )}

@@ -62,7 +62,7 @@ export function ImageUploader({ onImageChange, imagePreview, onClassify, isClass
       >
         {imagePreview ? (
           <>
-            <Image src={imagePreview} alt="Image preview" layout="fill" objectFit="contain" className="rounded-lg p-1" />
+            <Image src={imagePreview} alt="Image preview" fill style={{ objectFit: 'contain' }} className="rounded-lg p-1" />
             <Button
               variant="destructive"
               size="icon"

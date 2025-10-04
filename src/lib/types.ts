@@ -9,5 +9,5 @@ export interface ClassificationHistoryItem extends ClassificationResult {
   id: string;
   imageUrl: string;
   imageHint: string;
-  timestamp: string;
+  timestamp: string; // Should be an ISO string
 }
