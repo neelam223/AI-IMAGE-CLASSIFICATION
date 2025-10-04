@@ -25,7 +25,11 @@ export default function Home() {
       imageUrl: img.imageUrl,
       imageHint: img.imageHint,
       category: 'Objects', // Default category for placeholders
-      suggestions: [],
+      suggestions: [
+        "Improve lighting to make the subject clearer.",
+        "Ensure the main subject is in sharp focus.",
+        "Try a different angle to capture more details."
+      ],
       timestamp: new Date(Date.now() - index * 3600000).toISOString(),
     }))
   );
